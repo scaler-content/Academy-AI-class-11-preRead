@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fbfaf8">
+<title>Vibe Coding and Debugging: Spec, Checkpoint, Review · Pre-Read</title>
+<style>
+:root{--bg:#fbfaf8;--paper:#fff;--ink:#302e2b;--muted:#777168;--line:#e9e4dc;--accent:#b65d3b;--accent-soft:#f7eee9;--shadow:0 2px 8px rgba(48,40,30,.06);}
+*{box-sizing:border-box} html{scroll-behavior:smooth;scroll-padding-top:130px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.68 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.top{max-width:1040px;margin:auto;padding:22px 26px 0}
+.progress-meta{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:13px;margin-bottom:8px}
+.track{height:5px;background:#eee9e2;border-radius:9px;overflow:hidden}
+.fill{height:100%;width:0;background:var(--accent);transition:width .2s}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 24px}
+nav a{font-size:13px;line-height:1.3;text-decoration:none;color:#777168;border:1px solid #e5dfd6;background:#fff;border-radius:30px;padding:7px 11px;transition:.15s}
+nav a:hover,nav a.active{border-color:#9baf9e;color:#55745e;background:#fff}
+main{max-width:850px;margin:0 auto;padding:0 22px 70px}
+.hero{padding:28px 0 30px;border-top:1px solid var(--line);margin-bottom:0}
+.eyebrow{color:var(--accent);font-size:12px;font-weight:750;letter-spacing:.13em;text-transform:uppercase}
+h1{font-size:clamp(30px,5vw,42px);line-height:1.13;letter-spacing:-.035em;margin:12px 0 12px}
+.subtitle{font-size:18px;color:var(--muted);max-width:760px;margin:0 0 18px}
+.meta{display:flex;gap:24px;flex-wrap:wrap;color:var(--accent);font-size:13px;font-weight:650}
+section.lesson{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:25px 26px;margin:18px 0;box-shadow:var(--shadow);scroll-margin-top:125px}
+h2{font-size:23px;line-height:1.25;letter-spacing:-.02em;margin:0 0 12px}
+h2 .num{color:var(--accent)}
+p{margin:0 0 13px}
+.lead{font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+.tile{border:1px solid var(--line);border-radius:11px;padding:14px 15px;background:#fff}
+.tile h3{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#81796e;margin:0 0 6px}
+.tile p{font-size:14px;margin:0}
+.callout{border-left:4px solid var(--accent);padding:11px 14px;margin-top:18px;background:#fffdfb;border-radius:0 8px 8px 0}
+.callout strong{display:block;margin-bottom:3px}
+.callout p{margin:0;font-size:14px}
+.kicker{font-size:12px;font-weight:750;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:18px 0 8px}
+.terms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.term{padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.term b{display:block;font-size:14px;margin-bottom:3px}
+.term span{font-size:13px;color:var(--muted)}
+details{border:1px solid var(--line);border-radius:10px;padding:13px 15px;margin:10px 0;background:#fff}
+summary{cursor:pointer;font-weight:650}
+details p{font-size:14px;color:var(--muted);margin:9px 0 0}
+.footer{text-align:center;color:var(--muted);font-size:13px;padding:20px 0 0}
+@media(max-width:620px){.top{padding:16px 16px 0}main{padding:0 14px 45px}section.lesson{padding:20px 17px}.grid,.terms{grid-template-columns:1fr}nav{gap:6px}nav a{font-size:12px;padding:6px 9px}}
+@media print{body{background:#fff}.top nav,.progress-meta,.track{display:none}main{max-width:none;padding:0}section.lesson{break-inside:avoid;box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="top">
+ <div class="progress-meta"><span id="progressLabel">0% read</span><span>Class 11 · Pre-Read</span></div>
+ <div class="track"><div class="fill" id="progressFill"></div></div>
+ <nav aria-label="Pre-read sections"><a href="#welcome">Welcome</a><a href="#section-1">Vibe coding and the three habits</a><a href="#section-2">Set up the editor and Git</a><a href="#section-3">Spec first: Trip Splitter</a><a href="#section-4">Find bugs by testing</a><a href="#section-5">Fix one bug at a time</a><a href="#section-6">Money arithmetic and rounding</a><a href="#section-7">The quick security check</a><a href="#section-8">Let an AI review it, then check the reviewer</a><a href="#section-9">Your turn and wrap-up</a><a href="#key-terms">Key terms</a><a href="#check-yourself">Check yourself</a></nav>
+</div>
+<main>
+<header class="hero">
+ <div class="eyebrow">AI AND AGENTS · PRE-READ</div>
+ <h1>Vibe Coding and Debugging: Spec, Checkpoint, Review</h1>
+ <p class="subtitle">Learn how to guide AI-generated code with explicit requirements, reversible changes, practical tests and independent review.</p>
+ <div class="meta"><span>Class 11</span><span>AI and Agents</span><span>Pre-Read</span><span>112-minute class</span></div>
+</header>
+<section class="lesson" id="welcome">
+ <h2><span class="num">1.</span> Welcome</h2>
+ <p class="lead">Vibe coding means describing what you want while an AI writes the code. It can produce a working-looking app quickly, but the AI does not know rules that were never stated. This class uses a Trip Splitter app to practise writing a spec, testing real behaviour, fixing one bug at a time and reviewing changes.</p>
+ <div class="callout"><strong>What to keep in mind</strong><p>Do not judge code only by how it looks or by what the AI says. Write down the rules, checkpoint before changes, and use tests to decide whether the application works.</p></div>
+ <p style="color:var(--muted);font-size:14px;margin-top:15px">This pre-read introduces the ideas and vocabulary you will use in class. The hands-on build and detailed demonstrations happen during the session.</p>
+</section>
+<section class="lesson" id="section-1">
+<h2><span class="num">2.</span> Vibe coding and the three habits</h2>
+<div class="kicker">Why fast code still needs disciplined review</div><p class="lead">AI-generated code can look complete while failing cases nobody tried. The AI is a fast junior developer: it can write syntax, but it guesses unstated product rules. The class introduces three habits that make AI-assisted development safer.</p>
+<div class="grid"><div class="tile"><h3>Spec first</h3><p>Write the rules so the AI does not have to guess what the application should do.</p></div><div class="tile"><h3>Checkpoint</h3><p>Save a named Git commit before asking the AI to change working code.</p></div><div class="tile"><h3>Review and test</h3><p>Use a checklist and run tests; an AI reviewer can help, but its claims must also be checked.</p></div></div>
+<div class="callout"><strong>Keep in mind</strong><p>A working happy path does not prove that edge cases, security or money calculations are correct.</p></div>
+</section>
+<section class="lesson" id="section-2">
+<h2><span class="num">3.</span> Set up the editor and Git</h2>
+<div class="kicker">Create a project with a recovery point</div><p class="lead">The class uses Cursor or VS Code with GitHub Copilot Free, Git and a browser. Create a project folder, open it in the editor, configure Git identity once, and initialize a repository. A commit is a named save point that can be revisited and compared later.</p>
+<div class="grid"><div class="tile"><h3>git init</h3><p>Initializes Git in the project folder.</p></div><div class="tile"><h3>git add -A</h3><p>Stages changed files for the next commit.</p></div><div class="tile"><h3>git commit -m</h3><p>Creates a checkpoint with a descriptive message.</p></div><div class="tile"><h3>git log --oneline</h3><p>Shows commit history in compact form.</p></div><div class="tile"><h3>git diff</h3><p>Shows unstaged changes.</p></div><div class="tile"><h3>git restore .</h3><p>Discards unstaged working-tree changes and restores files from the index.</p></div></div>
+<div class="callout"><strong>Keep in mind</strong><p>The safe loop is: checkpoint, ask the AI, test, inspect the diff, then keep or undo. Be careful: git restore . discards uncommitted working-tree changes.</p></div>
+</section>
+<section class="lesson" id="section-3">
+<h2><span class="num">4.</span> Spec first: Trip Splitter</h2>
+<div class="kicker">Turn assumptions into requirements</div><p class="lead">The exercise compares a vague request with a specification-driven request for a single-file Trip Splitter app. The spec states who will use the app, its features, rules, safety requirements and a testable completion condition.</p>
+<div class="grid"><div class="tile"><h3>Core behaviour</h3><p>Users can add and remove people, add an expense, state its amount and identify who paid. Expenses are split equally.</p></div><div class="tile"><h3>Input rules</h3><p>Amounts use rupees with two decimal places. Empty names and duplicate names are rejected.</p></div><div class="tile"><h3>Safety</h3><p>User text must be displayed as text, not inserted as HTML. Keys and secrets must not be stored in the app.</p></div><div class="tile"><h3>Done when</h3><p>The net of all balances is ₹0.00 for any split.</p></div></div>
+<div class="callout"><strong>Keep in mind</strong><p>A specification does not make code perfect or remove testing. It tells you what to test.</p></div>
+</section>
+<section class="lesson" id="section-4">
+<h2><span class="num">5.</span> Find bugs by testing</h2>
+<div class="kicker">Test behaviour, not just source code</div><p class="lead">The class switches to a shared Trip Splitter file so every learner can investigate the same known problems. Start with ordinary use, then test empty and negative amounts, splitting ₹100 between three people, removing a person who paid, and untrusted text. Observe what the app actually does.</p>
+<div class="grid"><div class="tile"><h3>Inputs</h3><p>Try empty names, duplicate names, empty amounts and negative amounts.</p></div><div class="tile"><h3>Money</h3><p>Split amounts that do not divide evenly, such as ₹100 among three people.</p></div><div class="tile"><h3>Missing data</h3><p>Check what happens when a person involved in an expense is removed.</p></div><div class="tile"><h3>Untrusted text</h3><p>Use text containing HTML-like content and observe whether the page interprets it.</p></div></div>
+<div class="callout"><strong>Keep in mind</strong><p>Testing is an experiment: record what you did, what you expected and what actually happened.</p></div>
+</section>
+<section class="lesson" id="section-5">
+<h2><span class="num">6.</span> Fix one bug at a time</h2>
+<div class="kicker">Use a controlled change-and-test loop</div><p class="lead">A useful bug report tells the AI what action caused the problem, what was expected, what happened and which parts should remain untouched. Fix one category at a time, rerun the relevant tests and regression tests, inspect the diff, and create a new checkpoint when the fix works.</p>
+<div class="grid"><div class="tile"><h3>Describe the failure</h3><p>Include the input or action, expected result and actual result.</p></div><div class="tile"><h3>Limit the scope</h3><p>Tell the AI which part to change and what must not be modified.</p></div><div class="tile"><h3>Run tests again</h3><p>Repeat the failing test and checks for behaviour that should remain unchanged.</p></div><div class="tile"><h3>Checkpoint</h3><p>Commit the verified fix with a message that describes it.</p></div></div>
+<div class="callout"><strong>Keep in mind</strong><p>Do not ask the AI to fix everything at once. Small changes make it easier to identify which fix caused a new problem.</p></div>
+</section>
+<section class="lesson" id="section-6">
+<h2><span class="num">7.</span> Money arithmetic and rounding</h2>
+<div class="kicker">Why rounding each share is not enough</div><p class="lead">If ₹100 is divided among three people, rounding each equal share to ₹33.33 produces ₹99.99. Rounding each share independently does not guarantee that the allocations add up to the original amount. The class&#x27;s robust approach stores money as whole paise and distributes leftover paise according to an explicit rule.</p>
+<div class="grid"><div class="tile"><h3>Problem</h3><p>Three independently rounded shares of ₹33.33 total ₹99.99, leaving a one-paisa discrepancy.</p></div><div class="tile"><h3>Better representation</h3><p>Store amounts as integer paise rather than floating-point decimal amounts.</p></div><div class="tile"><h3>Remainder rule</h3><p>Split the total in paise and assign leftover paise using a stated rule; the class gives them to the first people in the list.</p></div><div class="tile"><h3>Verification</h3><p>Check that the net of all balances is ₹0.00, including awkward totals and group sizes.</p></div></div>
+<div class="callout"><strong>Keep in mind</strong><p>A plausible quick fix—rounding the share to two decimals—still fails. Test the invariant, not just the displayed format.</p></div>
+</section>
+<section class="lesson" id="section-7">
+<h2><span class="num">8.</span> The quick security check</h2>
+<div class="kicker">Treat user-provided text as untrusted</div><p class="lead">The class demonstrates how inserting names or descriptions into the page with innerHTML can cause the browser to interpret user text as markup. A malicious event-handler payload can execute code. The fix changes how text is placed into the page so user content is rendered as text rather than HTML.</p>
+<div class="grid"><div class="tile"><h3>Risk</h3><p>innerHTML parses a string as HTML; it is not a safe default for arbitrary user text.</p></div><div class="tile"><h3>Safer rendering</h3><p>Use text-oriented DOM APIs for user-provided values rather than building HTML strings from them.</p></div><div class="tile"><h3>Verify</h3><p>Repeat the payload test in the browser and confirm that it appears as text and does not execute.</p></div></div>
+<div class="callout"><strong>Keep in mind</strong><p>A page that looks normal is not proof that injection is impossible. Test with deliberately hostile input.</p></div>
+</section>
+<section class="lesson" id="section-8">
+<h2><span class="num">9.</span> Let an AI review it, then check the reviewer</h2>
+<div class="kicker">Use review as evidence, not authority</div><p class="lead">An AI reviewer can inspect code against specific requirements or a checklist and report possible issues. It may miss real problems or report issues that are not valid. Compare its findings with your own tests, inspect the relevant code and rerun tests after any fix.</p>
+<div class="grid"><div class="tile"><h3>Focused request</h3><p>Ask the reviewer to check named requirements such as inputs, money, missing data, untrusted text and secrets.</p></div><div class="tile"><h3>Validate findings</h3><p>Check whether each reported issue is real in the application.</p></div><div class="tile"><h3>Do not trust silence</h3><p>A clean review does not prove that every bug has been found.</p></div><div class="tile"><h3>Retest fixes</h3><p>A reported issue is not fixed until the relevant behaviour is tested again.</p></div></div>
+<div class="callout"><strong>Keep in mind</strong><p>Tests provide evidence of what the program actually does. An AI review is an additional signal, not a replacement.</p></div>
+</section>
+<section class="lesson" id="section-9">
+<h2><span class="num">10.</span> Your turn and wrap-up</h2>
+<div class="kicker">Add a feature using all three habits</div><p class="lead">The final exercise adds an option to leave some people out of an expense. Write the feature rules first, create tests—including an expense shared by only some people and an expense with nobody selected—then ask the AI to implement it. Run the earlier tests again, inspect the diff and checkpoint the working result.</p>
+<div class="grid"><div class="tile"><h3>Plan</h3><p>Define the rule that an expense must be shared by at least one person.</p></div><div class="tile"><h3>Test</h3><p>Add tests for partial participation and no selected participants.</p></div><div class="tile"><h3>Implement</h3><p>Ask the AI to change only the relevant parts and preserve existing behaviour.</p></div><div class="tile"><h3>Verify</h3><p>Run both new and previous tests, inspect the diff and commit the result.</p></div></div>
+<div class="callout"><strong>Keep in mind</strong><p>The three habits carry forward: state the rules, make changes reversible, and let tests—not appearances—decide what is true.</p></div>
+</section>
+<section class="lesson" id="key-terms">
+ <h2><span class="num">✦</span> Key terms</h2>
+ <p>Use these terms as a quick reference while reading and during the class.</p>
+ <div class="terms"><div class="term"><b>Vibe coding</b><span>Describing a desired application while an AI generates code.</span></div><div class="term"><b>Specification (spec)</b><span>A written description of product behaviour, rules and completion conditions.</span></div><div class="term"><b>Checkpoint</b><span>A named Git commit that provides a recoverable project state.</span></div><div class="term"><b>Regression test</b><span>A test rerun to check that existing behaviour still works after a change.</span></div><div class="term"><b>innerHTML</b><span>A DOM property that parses assigned strings as HTML.</span></div><div class="term"><b>Paise</b><span>One hundredth of a rupee; integer paise avoids fractional-paisa allocation.</span></div><div class="term"><b>Net balance</b><span>The sum of all balances, expected to be ₹0.00 in the Trip Splitter.</span></div></div>
+</section>
+<section class="lesson" id="check-yourself">
+ <h2><span class="num">✓</span> Check yourself</h2>
+ <p>Try answering each question before opening the explanation.</p>
+ <details><summary>What are the three habits taught in this class?</summary><p>Write a spec first, checkpoint before every AI change, and review with a checklist and tests.</p></details><details><summary>Why does rounding ₹100 / 3 to ₹33.33 for each person fail?</summary><p>Three shares total ₹99.99, so one paisa is unallocated.</p></details><details><summary>Why is innerHTML risky for user-provided text?</summary><p>The browser parses the value as HTML, which can allow injected markup or event-handler code to execute.</p></details><details><summary>What should happen after an AI reviewer reports a fix?</summary><p>Verify the claim and rerun the relevant tests; the report itself is not proof.</p></details>
+</section>
+<div class="footer">End of Class 11 pre-read · Review the key terms and questions before class.</div>
+</main>
+<script>
+const sections=[...document.querySelectorAll('main section.lesson')];
+const links=[...document.querySelectorAll('nav a')];
+const fill=document.getElementById('progressFill'), label=document.getElementById('progressLabel');
+function updateProgress(){
+ const max=document.documentElement.scrollHeight-innerHeight;
+ const pct=max>0?Math.min(100,Math.round(scrollY/max*100)):100;
+ fill.style.width=pct+'%';label.textContent=pct+'% read';
+}
+window.addEventListener('scroll',updateProgress,{passive:true});updateProgress();
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{if(entry.isIntersecting){links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+entry.target.id));}});
+},{rootMargin:'-22% 0px -65% 0px'});
+sections.forEach(s=>observer.observe(s));
+</script>
+</body></html>
